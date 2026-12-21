@@ -1,0 +1,162 @@
+{
+ "D01": {
+  "applicable": true,
+  "total": 0,
+  "calculated": 3
+ },
+ "D02": {
+  "applicable": true,
+  "total": 2,
+  "calculated": 3
+ },
+ "D03": {
+  "applicable": true,
+  "total": 1,
+  "calculated": 3
+ },
+ "D04": {
+  "applicable": true,
+  "total": 1,
+  "calculated": 3
+ },
+ "D05": {
+  "applicable": true,
+  "total": 1,
+  "calculated": 3
+ },
+ "D06": {
+  "applicable": true,
+  "total": 2,
+  "calculated": 3
+ },
+ "D07": {
+  "applicable": true,
+  "total": 2,
+  "calculated": 3
+ },
+ "D08": {
+  "applicable": true,
+  "total": 2,
+  "calculated": 3
+ },
+ "D09": {
+  "applicable": true,
+  "total": 0,
+  "calculated": 3
+ },
+ "D10": {
+  "applicable": true,
+  "total": 0,
+  "calculated": 3
+ },
+ "D11": {
+  "applicable": true,
+  "total": 5,
+  "calculated": 3
+ },
+ "D12": {
+  "applicable": true,
+  "total": 0,
+  "calculated": 3
+ },
+ "E01": {
+  "applicable": true,
+  "total": 13,
+  "calculated": 3
+ },
+ "E02": {
+  "applicable": true,
+  "total": 0,
+  "calculated": 3
+ },
+ "E03": {
+  "applicable": true,
+  "total": 2,
+  "calculated": 1
+ },
+ "E04": {
+  "applicable": true,
+  "total": 0,
+  "calculated": 3
+ },
+ "E05": {
+  "applicable": false,
+  "total": null,
+  "calculated": null
+ },
+ "E06": {
+  "applicable": true,
+  "total": 0,
+  "calculated": 3
+ },
+ "E07": {
+  "applicable": true,
+  "total": 1,
+  "calculated": 3
+ },
+ "E08": {
+  "applicable": true,
+  "total": 1,
+  "calculated": 3
+ },
+ "E09": {
+  "applicable": true,
+  "total": 1,
+  "calculated": 3
+ },
+ "E10": {
+  "applicable": true,
+  "total": 2,
+  "calculated": 3
+ },
+ "E11": {
+  "applicable": true,
+  "total": 1,
+  "calculated": 3
+ },
+ "E12": {
+  "applicable": true,
+  "total": 0,
+  "calculated": 3
+ },
+ "E13": {
+  "applicable": true,
+  "total": 0,
+  "calculated": 3
+ },
+ "E14": {
+  "applicable": true,
+  "total": 2,
+  "calculated": 3
+ },
+ "E15": {
+  "applicable": true,
+  "total": 1,
+  "calculated": 3
+ },
+ "E16": {
+  "applicable": true,
+  "total": 2,
+  "calculated": 3
+ },
+ "E17": {
+  "applicable": true,
+  "total": 0,
+  "calculated": 3
+ },
+ "E18": {
+  "applicable": true,
+  "total": 3,
+  "calculated": 3
+ },
+ "E19": {
+  "applicable": true,
+  "total": 5,
+  "calculated": 3
+ },
+ "E20": {
+  "applicable": true,
+  "total": 0,
+  "calculated": 3
+ }
+}
