@@ -25,15 +25,9 @@ No requiere instalación ni build. GitHub Pages puede publicar la rama principal
 
 El estado solo vive en memoria. No se usan dependencias externas, trackers ni persistencia. “Nueva estratificación” solicita confirmación y borra todo.
 
-## Endpoint opcional
+## Extracción
 
-Defina antes de `app.js`:
-
-```html
-<script>window.CMO_APP_CONFIG={extractionEndpointUrl:'https://endpoint-seguro.example/extract'}</script>
-```
-
-El navegador envía `{ clinicalText, variables, instructions }`. Nunca coloque claves API en frontend. Consulte `AI_POLICY.md`, `PRIVACY.md` y `ARCHITECTURE.md`.
+La extracción de datos clínicos es **exclusivamente local** (sin endpoint remoto, sin APIs de IA). Se retiró en diciembre de 2026 la ruta remota opcional; el módulo remoto `clinical-extraction-service.js` se eliminó; la extracción es exclusivamente local (`extractor/` + panel común). `[PENDIENTE: revisión del autor de este texto]`
 
 ## Limitaciones
 

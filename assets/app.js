@@ -1,5 +1,6 @@
 import { VARIABLES, BLOCKS, APP_CONFIG, MAX_SCORE } from "./modules/config.js";
-import { extractClinical } from "./modules/clinical-extraction-service.js";
+import { mountExtractorPanel } from "./cmo-ds/cmo-extractor-panel.js";
+import { adapter as extractorAdapter, withCase } from "./extractor/adapter.js";
 import { getState, update, reset } from "./modules/data-layer.js";
 import { interventionsFor } from "./modules/interventions-catalog.js";
 import * as A from "./modules/assessment.js";
@@ -112,20 +113,26 @@ function start() {
 }
 function history() {
   const s = getState();
-  app.innerHTML = `<section class="panel hero"><span class="badge">EXTRACCIÓN LOCAL ORIENTATIVA</span><h2>Extraer información desde la historia clínica</h2><p class="lead">Pegue informe, evolución, antecedentes, analítica, tratamiento o conciliación. Nada se considera cierto hasta que usted lo confirma.</p><label for="clinical">Texto clínico pseudonimizado</label><textarea id="clinical" placeholder="Pegue aquí el texto sin nombre, DNI ni número de historia…">${esc(s.clinicalText)}</textarea><p><small>El texto permanece únicamente en memoria y se elimina al recargar o iniciar una nueva estratificación.</small></p><div class="actions"><button id="analyse">Analizar historia clínica</button></div></section>`;
-  document.querySelector("#analyse").onclick = async (e) => {
-    const text = document.querySelector("#clinical").value.trim();
-    if (!text) { toast("Introduzca texto clínico pseudonimizado.", { type: "warn" }); return; }
-    e.target.disabled = true;
-    e.target.textContent = "Analizando…";
-    try {
-      update({ clinicalText: text, records: await extractClinical(text) });
-      goTo(2);
-    } catch (err) {
-      toast(err.message, { type: "error" });
-      e.target.disabled = false;
-    }
-  };
+  app.innerHTML = `<section class="panel hero"><span class="badge">EXTRACCIÓN LOCAL ORIENTATIVA</span><h2>Extraer información desde la historia clínica</h2><p class="lead">Pegue informe, evolución, antecedentes, analítica, tratamiento o conciliación. Nada se considera cierto hasta que usted lo confirma.</p><div id="extractorPanel"></div><div class="actions"><button id="continue-assisted">Continuar a la estratificación →</button></div></section>`;
+  const rec = (id) => s.records.find((x) => x.id === id);
+  const setRec = (id, patch) => { const r = rec(id) || (s.records.push({ id }), rec(id)); Object.assign(r, patch); };
+  mountExtractorPanel(document.querySelector("#extractorPanel"), {
+    adapter: extractorAdapter,
+    uncertaintyAdapter: () => withCase(),
+    referenceDate: () => new Date().toISOString().slice(0, 10),
+    dimensionLabels: Object.fromEntries(Object.entries(BLOCKS).map(([k, b]) => [k, `Variables ${b.label.toLowerCase()}`])),
+    optionsOf: (id) => { const v = vBy(id); return v ? { type: "choice", options: v.options.map((o) => ({ value: o.value, label: o.label })) } : null; },
+    get: (id) => { const r = rec(id); return r && A.VALIDATED.includes(r.validation) && r.value ? r.value : ""; },
+    set: (id, value) => {
+      if (!option(vBy(id), value)) return { ok: false, message: "Valor no válido para esta variable." };
+      setRec(id, { value, validation: "confirmed", origin: "local", finding: "validada", evidence: "Propuesta del extractor local confirmada por el profesional", confidence: "—" });
+      update({ result: null }); return { ok: true };
+    },
+    clear: (id) => { s.records = s.records.filter((x) => x.id !== id); update({ records: s.records, result: null }); },
+    confirmed: () => Object.fromEntries(s.records.filter((r) => A.VALIDATED.includes(r.validation) && r.value).map((r) => [r.id, r.value])),
+    onProvenance: (id, p) => { const r = rec(id); if (r && p && p.decision === "edited") r.validation = "modified"; },
+  });
+  document.querySelector("#continue-assisted").onclick = () => { unlockedStages.add(2); goTo(3); };
 }
 // Aviso de posible negación alrededor de la evidencia (solo informa; no cambia la propuesta del extractor).
 function negationHint(text, r) {
