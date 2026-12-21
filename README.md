@@ -18,7 +18,7 @@ No requiere instalación ni build. GitHub Pages puede publicar la rama principal
 
 1. Identificación inicial del hospital/centro y del farmacéutico responsable.
 2. Elección entre estratificación manual o análisis asistido de texto pseudonimizado.
-3. Revisión de evidencia/confianza; confirmación, modificación o descarte.
+3. Revisión de la evidencia de cada propuesta; confirmación, modificación o descarte.
 4. Completar pendientes y calcular solo con validaciones humanas.
 5. Necesidades trazables, objetivos compartidos e intervenciones según factibilidad.
 6. Informe Markdown, portapapeles, descarga, impresión/PDF y trazabilidad.
@@ -32,7 +32,7 @@ La extracción de datos clínicos es **exclusivamente local** (sin endpoint remo
 ## Limitaciones
 
 - La heurística local no comprende plenamente negaciones, temporalidad ni contexto.
-- El acceso «Analizar el texto clínico» no implica IA generativa: sin un endpoint seguro configurado se ejecuta exclusivamente la heurística local (aviso visible junto al botón).
+- El acceso «Analizar el texto clínico» no implica IA generativa: se ejecuta exclusivamente la heurística local, sin endpoint remoto (retirado en diciembre de 2026).
 - No existe validación clínica/regulatoria ni integración HCE.
 - Las alertas exhaustivas de anexos quedan pendientes de cotejo con el documento fuente redistribuible.
 - La exactitud de la matriz y actuaciones requiere firma del responsable clínico antes de despliegue asistencial.
