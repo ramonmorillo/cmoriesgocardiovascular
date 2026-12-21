@@ -49,3 +49,9 @@ Lectura honesta: 100 % en un conjunto pequeño y redactado por el mismo equipo i
 - Panel completo de confirmación, entrevista e incertidumbre.
 - Validación clínica con textos reales desidentificados.
 - Revisión farmacéutica de las listas de fármacos.
+
+## Interfaz: panel «Extracción asistida de información clínica»
+Integrado con el componente común del DS (`src/cmo-ds/cmo-extractor-panel.js` + `.css`, clases `.cmo-xp*`, sin `!important`) sobre el adaptador de esta herramienta. Se muestra en la etapa «Historia clínica»; confirmar o corregir escribe el registro como «confirmed»/«modified» del flujo existente (el motor stratify y las opciones no cambian). El endpoint remoto opcional (`extractionEndpointUrl`) no se usa en este flujo y queda sin tocar.
+- Confirmar / corregir / rechazar / deshacer / limpiar; icono + texto de estado (✔ ⚠ ✖ ○, sin porcentajes); evidencia con la expresión localizada; «Pregunta sugerida» por variable no firme; entrevista farmacéutica sugerida (reglas locales); análisis de incertidumbre con el algoritmo ORIGINAL (si no es fiable, lo dice).
+- Nunca sobrescribe un dato manual sin confirmación explícita; la confirmación en bloque solo incorpora propuestas explícitas ya revisadas; manuales y derivadas nunca son confirmables en bloque.
+- El texto pegado se borra al analizar y no se guarda; el contenido dinámico se escapa. **[PENDIENTE]** evaluación de usabilidad con farmacéuticos.
