@@ -4,7 +4,7 @@ Aplicación ES Modules sin compilación, desplegable desde la raíz en GitHub Pa
 
 - `config.js`: única matriz clínica y metadatos.
 - `cmo-engine.js`: función pura de suma, bloques, excepciones y override.
-- `clinical-extraction-service.js`: adaptador local/remoto.
+- ~~`clinical-extraction-service.js`~~: retirado (diciembre de 2026); no hay ruta remota.
 - `heuristic-extraction.js`: patrones conservadores con evidencia.
 - `needs-mapper.js`: trazabilidad variable→necesidad.
 - `interventions-catalog.js`: catálogo acumulativo y recursos.
@@ -13,4 +13,4 @@ Aplicación ES Modules sin compilación, desplegable desde la raíz en GitHub Pa
 - `assets/cmo-ds/`: copia fijada del CMO Design System y del núcleo común (`cmo-report.js`, `cmo-pdf.js`, `cmo-flow.js`).
 - `app.js`: controlador de siete etapas y eventos UI.
 
-El endpoint opcional se configura en `window.CMO_APP_CONFIG.extractionEndpointUrl`. No se incluyen secretos. El backend debe autenticar en servidor, aplicar minimización, devolver JSON validado y cumplir la normativa aplicable. La extracción solo produce sugerencias; el motor filtra por estado de validación.
+No existe endpoint remoto de extracción (retirado en diciembre de 2026): el texto clínico no sale del navegador. `[PENDIENTE: revisión del autor]`
